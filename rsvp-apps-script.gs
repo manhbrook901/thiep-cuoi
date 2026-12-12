@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */  // chỉ xin quyền với đúng file Sheet này, không đụng các file khác
 // Dán đoạn này vào Google Sheet: Tiện ích mở rộng → Apps Script
 // Sau đó: Triển khai → Tùy chọn triển khai mới → Ứng dụng web
 //   - Thực thi với tư cách: Tôi
@@ -5,7 +6,7 @@
 // Copy URL ứng dụng web, dán vào CONFIG.rsvpEndpoint trong index.html
 //
 // Sheet có 3 cột: Thời gian | Lời chúc | Hiện
-// - Cột "Hiện" là ô tích. Bỏ tích ô nào thì lời chúc đó biến mất khỏi thiệp ngay.
+// - Cột "Hiện" là ô tích. Bỏ tích ô nào thì khách mở thiệp sau đó không thấy lời chúc ấy nữa.
 // - Lời chúc có từ ngữ xấu, đường link hoặc số điện thoại sẽ tự bị bỏ tích.
 
 // true  = mọi lời chúc mới đều ẩn, hai bạn tự tích ô "Hiện" cho lời nào muốn hiện
@@ -26,10 +27,15 @@ function isBad(t) {
 }
 
 function getSheet_() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(['Thời gian', 'Lời chúc', 'Hiện']);
     sheet.setFrozenRows(1);
+    sheet.setColumnWidth(1, 150).setColumnWidth(2, 520).setColumnWidth(3, 70);
+    sheet.getRange('A1:C1').setFontWeight('bold').setBackground('#2E3A2B').setFontColor('#F6F1E7');
+    sheet.getRange('A2:A').setNumberFormat('dd/mm/yyyy hh:mm');
+    sheet.getRange('B2:B').setWrap(true);
+    SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone('Asia/Ho_Chi_Minh');
   }
   return sheet;
 }
@@ -42,7 +48,8 @@ function doPost(e) {
   try {
     const sheet = getSheet_();
     const show = !DUYET_TAY && !isBad(msg);
-    sheet.appendRow([new Date(), msg, show]);
+    // dấu ' ở đầu để Sheet luôn coi là chữ, không chạy công thức nếu ai đó gửi "=..."
+    sheet.appendRow([new Date(), "'" + msg, show]);
     sheet.getRange(sheet.getLastRow(), 3).insertCheckboxes().setValue(show);
   } finally { lock.releaseLock(); }
   return ContentService.createTextOutput('ok');

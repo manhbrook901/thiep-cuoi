@@ -30,12 +30,9 @@ Toàn bộ thông tin nằm trong object `CONFIG` gần cuối `index.html`: tê
 - Album và hộp mừng cưới đã được viết sẵn vào HTML để hiện ngay cả khi JS chạy chậm. Nếu đổi `CONFIG.albums` hoặc `CONFIG.gift`, JS sẽ tự dựng lại theo CONFIG mới, không cần sửa HTML.
 - Font: Google Fonts (Be Vietnam Pro, Playfair Display, Ephesis).
 
-## Lời chúc (chưa bật)
-Lời chúc của khách bắn lên như pháo hoa. Hiện chưa nối nơi lưu nên chỉ chạy bằng câu mẫu `sampleWishes`.
-Để lưu thật, làm theo `rsvp-apps-script.gs`:
-1. Tạo Google Sheet, mở **Tiện ích mở rộng → Apps Script**, dán file vào.
-2. Triển khai thành **Ứng dụng web**: *Thực thi với tư cách: Tôi*, *Ai có quyền truy cập: Bất kỳ ai*.
-3. Dán URL `/exec` vào `CONFIG.rsvpEndpoint`.
+## Lời chúc
+Lời chúc của khách được lưu vào Google Sheet qua Apps Script (`rsvp-apps-script.gs`, địa chỉ ở `CONFIG.rsvpEndpoint`) và bắn lên như pháo hoa.
+Khi chưa đủ 5 lời chúc thật, trang bắn xen kẽ các câu trong `sampleWishes`.
 
 Lời chúc có từ tục, nói gở, link hoặc số điện thoại bị chặn cả ở trang lẫn ở Apps Script. Sheet có cột **Hiện**: bỏ tích là lời đó ẩn khỏi thiệp.
 
