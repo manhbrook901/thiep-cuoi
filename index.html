@@ -242,6 +242,8 @@ section{padding:76px 28px;position:relative}
 /* nhạc nền */
 .music{position:fixed;right:max(16px,calc(50vw - 224px));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;background:var(--g);color:var(--gold2);border:1px solid var(--gold);display:none;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .music.show{display:grid}
+.music .lbl{position:absolute;right:56px;white-space:nowrap;background:var(--g);color:var(--iv);font:400 13px/1 var(--sans);padding:10px 14px;border-radius:20px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.music.ask .lbl{opacity:1;visibility:visible}
 .music svg{width:20px;height:20px}
 .music.on svg{animation:spin 5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -402,7 +404,7 @@ section{padding:76px 28px;position:relative}
   </section>
 </main>
 
-<button class="music" id="music" aria-label="Bật/tắt nhạc nền"><svg><use href="#i-note"/></svg></button>
+<button class="music" id="music" aria-label="Bật/tắt nhạc nền"><svg><use href="#i-note"/></svg><span class="lbl">Chạm để bật nhạc</span></button>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
   <img id="lbImg" alt="">
@@ -466,7 +468,7 @@ const CONFIG = {
     'Cô dâu xinh quá, chú rể may mắn quá trời!'
   ],
   rsvpEndpoint: '',   // dán URL Google Apps Script để nhận phản hồi vào Google Sheet
-  music: '',          // ví dụ: 'music.mp3' — để trống thì ẩn nút nhạc
+  music: 'nhac-nen.mp3',   // Canon in D (Pachelbel), Clavier-Music, Pixabay. Để trống thì ẩn nút nhạc
   gift: {
     enabled: true,
     accounts: [
@@ -588,12 +590,20 @@ const CONFIG = {
   }
 
   // ----- nhạc nền -----
-  let audio = null;
+  let audio = null, faded = false;
+  const playMusic = () => {
+    if (!faded) audio.volume = 0;
+    audio.play().then(() => {
+      mBtn.classList.remove('ask');
+      if (faded) return; faded = true;
+      const t0 = Date.now(), f = setInterval(() => { const v = Math.min((Date.now() - t0) / 5000, 1); audio.volume = v * .8; if (v >= 1) clearInterval(f); }, 100);   // to dần trong 5 giây
+    }).catch(() => mBtn.classList.add('ask'));
+  };
   const mBtn = $('#music');
   if (CONFIG.music) {
     audio = new Audio(CONFIG.music); audio.loop = true; audio.preload = 'none';
     mBtn.classList.add('show');
-    mBtn.addEventListener('click', () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    mBtn.addEventListener('click', () => { audio.paused ? playMusic() : audio.pause(); });
     audio.addEventListener('play', () => mBtn.classList.add('on'));
     audio.addEventListener('pause', () => mBtn.classList.remove('on'));
   }
@@ -633,7 +643,7 @@ const CONFIG = {
   $('#openBtn').addEventListener('click', () => {
     if (gate.classList.contains('open')) return;
     gate.classList.add('open');
-    if (audio) audio.play().catch(() => {});
+    if (audio) playMusic();
     setTimeout(() => shower(54), 500);
     setTimeout(() => { document.documentElement.classList.remove('lock'); document.body.classList.add('ready'); }, reduce ? 100 : 450);
     setTimeout(() => gate.remove(), reduce ? 700 : 1800);
