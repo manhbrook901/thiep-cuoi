@@ -456,16 +456,13 @@ const CONFIG = {
     { name: 'Giản dị thôi, mà thương lắm',        photos: ['img/32.jpg','img/30.jpg','img/35.jpg'] },
     { name: 'Từ nay, nhà mình có hỷ',             photos: ['img/36.jpg','img/31.jpg','img/01.jpg'] }
   ],
-  // Lời chúc mẫu: bắn xen kẽ khi chưa đủ 5 lời chúc thật, đủ rồi thì tự thôi
+  // Lời chúc có sẵn: luôn bay cùng lời chúc của khách (lời của khách bay trước)
   sampleWishes: [
     'Chúc hai bạn trăm năm hạnh phúc, sớm có tin vui nhé!',
     'Cuối cùng cũng đợi được ngày này! Mãi yêu nhau như ngày đầu nha.',
     'Chúc hai cháu bách niên giai lão, sắt son trọn đời.',
     'Chúc gia đình nhỏ luôn ấm áp và ngập tràn tiếng cười.',
-    'Thương hai bạn nhiều lắm! Hẹn gặp ở tiệc cưới nha.',
-    'Thuận vợ thuận chồng, tát biển Đông cũng cạn!',
-    'Nắm tay nhau thật chặt, đi cùng nhau thật xa nhé.',
-    'Cô dâu xinh quá, chú rể may mắn quá trời!'
+    'Nắm tay nhau thật chặt, đi cùng nhau thật xa nhé.'
   ],
   rsvpEndpoint: 'https://script.google.com/macros/s/AKfycbzpshMGfQvhU8Bc8pvYA8_fs-gzdzpzXkrXacVLQCE-_2xd9y8dpskp6N9Q5TQr4PBZ/exec',   // dán URL Google Apps Script để nhận phản hồi vào Google Sheet
   music: 'nhac-nen.mp3',   // Canon in D (Pachelbel), Clavier-Music, Pixabay. Để trống thì ẩn nút nhạc
@@ -805,7 +802,7 @@ const CONFIG = {
     fetch(CONFIG.rsvpEndpoint + '?action=wishes').then(r => r.json())
       .then(a => { wishes = a.map(x => typeof x === 'string' ? x : x && x.message).filter(m => m && !isBad(m)).reverse(); })
       .catch(() => {})
-      .finally(() => { if (wishes.length < 5) wishes = wishes.concat(CONFIG.sampleWishes || []); });
+      .finally(() => { wishes = wishes.concat(CONFIG.sampleWishes || []); });
   } else {
     const local = JSON.parse(localStorage.getItem('rsvp-demo') || '[]').map(x => x.message).filter(Boolean).reverse();
     wishes = local.concat(CONFIG.sampleWishes || []);

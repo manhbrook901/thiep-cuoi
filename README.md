@@ -32,7 +32,7 @@ Toàn bộ thông tin nằm trong object `CONFIG` gần cuối `index.html`: tê
 
 ## Lời chúc
 Lời chúc của khách được lưu vào Google Sheet qua Apps Script (`rsvp-apps-script.gs`, địa chỉ ở `CONFIG.rsvpEndpoint`) và bắn lên như pháo hoa.
-Khi chưa đủ 5 lời chúc thật, trang bắn xen kẽ các câu trong `sampleWishes`.
+Các câu trong `sampleWishes` là lời chúc có sẵn, luôn bay cùng lời chúc của khách.
 
 Lời chúc có từ tục, nói gở, link hoặc số điện thoại bị chặn cả ở trang lẫn ở Apps Script. Sheet có cột **Hiện**: bỏ tích là lời đó ẩn khỏi thiệp.
 
