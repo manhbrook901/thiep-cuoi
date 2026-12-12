@@ -532,7 +532,7 @@ const CONFIG = {
     $('#evs').innerHTML = CONFIG.sides[k].events.map(e => evCard(CONFIG.sides[k], e)).join('');
     $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
   };
-  $('#tabs').innerHTML = famOrder.map(k => `<button type="button" role="tab" data-k="${k}">${esc(CONFIG.sides[k].label)}</button>`).join('');
+  $('#tabs').innerHTML = [side, ...famOrder.filter(k => k !== side)].map(k => `<button type="button" role="tab" data-k="${k}">${esc(CONFIG.sides[k].label)}</button>`).join('');
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) showSide(b.dataset.k); });
   showSide(side);
 
