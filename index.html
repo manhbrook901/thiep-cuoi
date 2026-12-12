@@ -33,7 +33,7 @@ body{background:var(--g3);color:var(--txt);font:300 15px/1.75 var(--sans);-webki
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.page{max-width:480px;margin:0 auto;background:var(--pat),var(--grain) var(--iv);position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.4)}
+.page{max-width:480px;margin:0 auto;background:var(--pat) calc(50% + 42px) var(--py,0),var(--grain) var(--iv);position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.4)}
 section{padding:76px 28px;position:relative}
 .kicker{font:400 11px/1.5 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center}
 .script{font:400 46px/1.15 var(--script);color:var(--g);text-align:center}
@@ -115,7 +115,7 @@ section{padding:76px 28px;position:relative}
 .cd-done{font:italic 400 22px/1.4 var(--serif);color:var(--g);text-align:center;margin-top:18px}
 
 /* ===== Hạnh phúc là… ===== */
-.joy{background:var(--pat),var(--grain) var(--pa);text-align:center}
+.joy{background:var(--pat) calc(50% + 42px) 0,var(--grain) var(--pa);text-align:center}
 .joy-list{display:grid;gap:46px;margin-top:40px}
 .joy-it .arch{width:76%;margin:0 auto;aspect-ratio:4/5;--ar:.8;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .joy-it .arch img{transition:transform .6s ease}
@@ -149,7 +149,7 @@ section{padding:76px 28px;position:relative}
 .wide p{position:absolute;left:28px;right:28px;bottom:34px;z-index:1;font:italic 400 24px/1.4 var(--serif);color:var(--iv);text-align:center}
 
 /* ===== Sự kiện ===== */
-.events,.thanks{background:var(--patd),var(--grain) var(--g);color:var(--iv)}
+.events,.thanks{background:var(--patd) calc(50% + 42px) 0,var(--grain) var(--g);color:var(--iv)}
 .events .script,.thanks .script{color:var(--iv)}
 .ev{border:1px solid rgba(211,188,143,.45);border-radius:150px 150px 8px 8px;padding:50px 22px 26px;text-align:center;margin-top:30px;background:rgba(255,255,255,.035)}
 .ev .kicker{color:var(--gold2)}
@@ -252,6 +252,16 @@ section{padding:76px 28px;position:relative}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 
+/* Chia đều các dòng, không để rớt một chữ xuống dòng cuối */
+section{text-wrap:balance}
+/* Bù khoảng giãn thừa sau chữ cuối để chữ giãn cách nằm đúng giữa */
+.kicker{padding-left:.32em}.dateline{padding-left:.3em}.foot{padding-left:.24em}
+.gate-c .gnames{padding-left:.06em}.gate-c .tap{padding-left:.32em}
+.duo figcaption,.fam h3{padding-left:.28em}.duo figcaption b{margin-left:-.14em}
+.cd i{padding-left:.14em}.tabs button{padding-left:.14em}
+.btn{padding-left:calc(20px + .16em)}.ev .btn{padding-left:calc(28px + .16em)}
+.ev .big{padding-left:.02em}.ev .time{padding-left:.12em}
+.w-form label{padding-left:.24em}.gc .num{padding-left:.08em}.gc .holder{padding-left:.14em}.lb .cnt{padding-left:.2em}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .rv,.hero .fx{opacity:1!important;transform:none!important;transition:none!important}
@@ -634,6 +644,10 @@ const CONFIG = {
   }
   $$('.joy-it .arch').forEach(p => p.addEventListener('click', e => burst(e.clientX, e.clientY)));
   $('.hero .ph').addEventListener('dblclick', e => burst(e.clientX, e.clientY, 12));
+  // Dời hoa văn nền theo chiều dọc để một bông hoa luôn nằm ngay dưới chân vạch, không bị vạch đè lên
+  const alignPat = () => { const p = $('.page'), c = $('.cue'); p.style.setProperty('--py', (c.offsetTop + c.offsetHeight + 30 - 42) % 168 + 'px'); };
+  alignPat(); addEventListener('load', alignPat); addEventListener('resize', alignPat);
+  if ('ResizeObserver' in window) new ResizeObserver(alignPat).observe($('.hero'));
 
   // ----- mở cổng vườn -----
   const gate = $('#gate');
